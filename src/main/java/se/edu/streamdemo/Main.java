@@ -59,6 +59,7 @@ public class Main {
     }
 
     public static void printDeadlines(ArrayList<Task> tasksData) {
+        System.out.println("Printing deadlines using iteratively ...");
         for (Task t : tasksData) {
             if (t instanceof Deadline) {
                 System.out.println(t);
@@ -67,10 +68,17 @@ public class Main {
     }
 
     public static void printDeadlinesUsingStreams(ArrayList<Task> tasks) {
-        System.out.println("Printing data deadlines using streams ...");
+        System.out.println("Printing deadlines using streams ...");
         tasks.stream()
                 .filter(t -> t instanceof Deadline)
                 .forEach(System.out::println);
     }
 
+    public static void printDeadlinesUsingStream(ArrayList<Task> tasks) {
+        tasks.stream()
+                .filter(t-> t instanceof Deadline)
+                .sorted((t1,t2) -> t1.getDescription().compareTo(t2.getDescription()))
+                .forEach(System.out::println);
+    }
+    //comment
 }
