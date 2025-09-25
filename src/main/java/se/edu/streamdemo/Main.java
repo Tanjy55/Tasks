@@ -73,12 +73,4 @@ public class Main {
                 .filter(t -> t instanceof Deadline)
                 .forEach(System.out::println);
     }
-
-    public static void printDeadlinesUsingStream(ArrayList<Task> tasks) {
-        tasks.stream()
-                .filter(t-> t instanceof Deadline)
-                .sorted((t1,t2) -> t1.getDescription().compareTo(t2.getDescription()))
-                .forEach(System.out::println);
-    }
-    //comment
 }
